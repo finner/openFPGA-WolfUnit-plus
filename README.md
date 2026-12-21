@@ -48,7 +48,7 @@ with the wide-mode changes in this tree.
   not included here.
 
 ## Installing (players)
-Download [release.zip](https://github.com/finner/openFPGA-WolfUnit/releases/latest/download/release.zip)
+Download [release.zip](https://github.com/finner/openFPGA-WolfUnit-plus/releases/latest/download/release.zip)
 and unzip it onto the root of the SD card. The zip is the core, the platform,
 and the ROM builder. It does not contain game ROMs.
 

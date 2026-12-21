@@ -32,7 +32,7 @@ CORE_DIR = AUTHOR + '.' + CORE
 PLATFORM = 'wolfunit'
 VERSION = '0.1.4'
 DATE = '2026-12-21'
-URL = 'https://github.com/Gm0rk/Arcade-Midway-Wolf-Unit_MiSTer'   # TODO: the Pocket port's own repo
+URL = 'https://github.com/finner/openFPGA-WolfUnit-plus'
 
 # ------------------------------------------------------------------ interfaces
 # Data slots (data.json). The slot POSITION decides the size-table entry the
