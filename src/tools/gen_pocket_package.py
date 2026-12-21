@@ -27,12 +27,11 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
 
 AUTHOR = 'EmDav'                 # folder prefix; do not change or saves move
-DISPLAY_AUTHOR = 'EmDav & finn2k1'  # shown by Pocket Sync; 31 characters maximum
 CORE = 'WolfUnit+'
 CORE_DIR = AUTHOR + '.' + CORE
 PLATFORM = 'wolfunit'
-VERSION = '0.1.0'
-DATE = '2026-12-04'
+VERSION = '0.1.4'
+DATE = '2026-12-21'
 URL = 'https://github.com/Gm0rk/Arcade-Midway-Wolf-Unit_MiSTer'   # TODO: the Pocket port's own repo
 
 # ------------------------------------------------------------------ interfaces
@@ -212,8 +211,8 @@ def core_json():
         'metadata': {
             'platform_ids': [PLATFORM],
             'shortname': CORE,
-            'description': 'Midway Wolf Unit arcade. Core by Gm0rk (MiSTer), GPL-3.0',
-            'author': DISPLAY_AUTHOR,
+            'description': 'Wolf Unit+. EmDav port of Gm0rk. UMK3+ Beta 2 and Trilogy.',
+            'author': AUTHOR,
             'url': URL,
             'version': VERSION,
             'date_release': DATE,
@@ -374,7 +373,7 @@ Rampage World Tour.
 
 Game hardware RTL (TMS34010 board, DCS sound,
 ADSP-2105): Gm0rk's Wolf Unit MiSTer core.
-Pocket port: EmDav & finn2k1.
+Pocket port: EmDav.
 
 License: GPL-3.0-or-later (see LICENSE).
 Source: %s

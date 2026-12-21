@@ -1,5 +1,5 @@
 Wolf Unit+ for Analogue Pocket
-Version 0.1.0 (2026-12-04)
+Version 0.1.4 (2026-12-21)
 
 Games: Ultimate Mortal Kombat 3 (rev 1.2),
 Ultimate Mortal Kombat 3 Plus (Beta 2),
@@ -8,7 +8,7 @@ Mortal Kombat Trilogy (USA).
 
 Game hardware RTL (TMS34010 board, DCS sound,
 ADSP-2105): Gm0rk's Wolf Unit MiSTer core.
-Pocket port: EmDav & finn2k1.
+Pocket port: EmDav.
 
 License: GPL-3.0-or-later (see LICENSE).
 Source: https://github.com/finner/openFPGA-WolfUnit

@@ -21,7 +21,7 @@ Packaged games, under Arcade > Wolf Unit+:
 - Mortal Kombat Trilogy (USA), from a `mk3trlgy.zip` you build with the
   Trilogy arcade-backport kit (not included)
 
-Version 0.1.0. MK3 and UMK3 were tested on hardware by EmDav (full speed,
+Version 0.1.4. MK3 and UMK3 were tested on hardware by EmDav (full speed,
 sound, saves, DIP switches). Trilogy boots on hardware from that same port
 with the wide-mode changes in this tree.
 
@@ -32,8 +32,6 @@ with the wide-mode changes in this tree.
 - **EmDav** — the Analogue Pocket port: APF integration, SDRAM and PSRAM,
   fitting the Cyclone V 5CEBA4F23C8, timing, saves, and per-game settings:
   https://github.com/emdavfpga-code/openFPGA-MortalKombat3
-- **finn2k1** — co-author of this package: Trilogy support, UMK3 Plus Beta 2,
-  and the Wolf Unit+ release.
 - **strygo** — `wolfunit-mkt`, the wide mode Trilogy needs (a second megabyte
   of program ROM at `FF000000`, 32 graphics ROMs, 8 MB of sound):
   https://github.com/strygo/wolfunit-mkt
