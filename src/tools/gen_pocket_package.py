@@ -30,7 +30,7 @@ AUTHOR = 'EmDav'                 # folder prefix; do not change or saves move
 CORE = 'WolfUnit+'
 CORE_DIR = AUTHOR + '.' + CORE
 PLATFORM = 'wolfunit'
-VERSION = '0.1.5'
+VERSION = '0.1.6'
 DATE = '2026-12-23'
 URL = 'https://github.com/finner/openFPGA-WolfUnit-plus'
 
@@ -76,7 +76,7 @@ DSW_DEFAULT = {G_MK3: 0xFD7D, G_UMK3: 0xFD7D, G_WWF: 0x7FFD, G_OPENICE: 0xEBBE,
 GAMES = [
     ('Ultimate Mortal Kombat 3 (rev 1.2)', 'umk3', G_UMK3, '00 01 02 03 FF 04 FF FF', True),
     ('Ultimate Mortal Kombat 3 Plus (Beta 2)', 'umk3pb2', G_UMK3, '00 01 02 03 04 05 FF FF', True),
-    ('Mortal Kombat Trilogy (USA)', 'mk3trlgy', G_UMK3, '00 01 02 03 04 05 06 07', True),
+    ('Mortal Kombat Trilogy (RC2)', 'mk3trlgy', G_UMK3, '00 01 02 03 04 05 06 07', True),
     ('Ultimate Mortal Kombat 3 (rev 1.1)', 'umk3r11', G_UMK3, '00 01 02 03 FF 04 FF FF', False),
     ('Ultimate Mortal Kombat 3 (rev 1.0)', 'umk3r10', G_UMK3, '00 01 02 03 FF 04 FF FF', False),
     ('Ultimate Mortal Kombat 3 (Plus Beta II, hack)', 'umk3p', G_UMK3, '00 01 02 03 04 05 FF FF', False),
@@ -317,7 +317,7 @@ CFG_REGS = {
     'Mortal Kombat 3 (rev 2.1)': [0x03020100, 0xFFFFFF04, 0x000007CA, 0x00000000, 0x00000000, 0x0000FD7D, 0x00000000],
     # Trilogy: wide bit and identity gfx slots. The Pocket accepts 16 instance
     # memory writes; attract/stage/level are hardwired off in this build.
-    'Mortal Kombat Trilogy (USA)': [0x03020100, 0x07060504, 0x000007CA, 0x0000000A, 0x00000000, 0x0000FD7D, 0x00000001],
+    'Mortal Kombat Trilogy (RC2)': [0x03020100, 0x07060504, 0x000007CA, 0x0000000A, 0x00000000, 0x0000FD7D, 0x00000001],
     'NBA Hangtime (ver L1.1 4-16-96)': [0x03020100, 0xFFFF04FF, 0x000007CC, 0x00000000, 0x00000000, 0x00007F7D, 0x00000024],
     'NBA Hangtime (ver L1.2 8-29-96)': [0x03020100, 0xFFFF04FF, 0x000007CC, 0x00000000, 0x00000000, 0x00007F7D, 0x00000024],
     'NBA Hangtime (ver L1.3 10-10-96)': [0x03020100, 0xFFFF04FF, 0x000007CC, 0x00000000, 0x00000000, 0x00007F7D, 0x00000024],
@@ -418,7 +418,7 @@ graphics 32 MB at 0xA00000.
 
      umk3.rom           Ultimate Mortal Kombat 3 (rev 1.2)
      umk3pb2.rom   Ultimate Mortal Kombat 3 Plus (Beta 2), from umk3pb2.zip and umk3.zip
-     mk3trlgy.rom  Mortal Kombat Trilogy (USA), from the converted mk3trlgy.zip
+     mk3trlgy.rom  Mortal Kombat Trilogy (RC2), from the converted mk3trlgy.zip
      umk3r11.rom   Ultimate Mortal Kombat 3 (rev 1.1)
      umk3r10.rom   Ultimate Mortal Kombat 3 (rev 1.0)
      umk3p.rom     Ultimate Mortal Kombat 3 (Plus Beta II, hack)
@@ -442,17 +442,10 @@ A MiSTer .nvm file of this core can be used if its byte order matches (to
 be confirmed on hardware). A .sav of any other size stops the core from
 starting; delete it to start with a fresh CMOS.
 
-This package includes umk3pb2.sav. Put it at
-Saves/wolfunit/EmDav.WolfUnit+/umk3pb2.sav on the SD card.
-
-An FBNeo .fs save is compressed and is not a Pocket .sav. Convert it with
-fs_to_sav.py, then copy the result to the Saves folder above. Plus Beta 2
-loads umk3pb2.sav:
-
-  python3 fs_to_sav.py umk3p.fs -o umk3pb2.sav
-
-Name the output after the Pocket ROM: umk3.sav, mk3.sav, umk3pb2.sav,
-mk3trlgy.sav.
+This package includes optional_saves/umk3pb2.sav. Unzipping does not
+install it. Copy it to Saves/wolfunit/EmDav.WolfUnit+/umk3pb2.sav only
+if you want the hidden characters already unlocked. Leave it uncopied to
+unlock them with the Ultimate Mortal Kombat code.
 
 No ROM data is distributed with this core.
 """
@@ -503,15 +496,25 @@ def make_platform_image():
     big = Image.new('L', (W * k, H * k), 0)
     d = ImageDraw.Draw(big)
     wolf_head(d, 22 * k, 22 * k, 120 * k)
-    fdir = '/usr/share/fonts/truetype/google-fonts/'
-    try:
-        f1 = ImageFont.truetype(fdir + 'Poppins-Bold.ttf', 56 * k)
-        f2 = ImageFont.truetype(fdir + 'Poppins-Bold.ttf', 20 * k)
-    except OSError:
+    font_paths = [
+        '/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf',
+        '/System/Library/Fonts/Supplemental/Arial Bold.ttf',
+        '/Library/Fonts/Arial Bold.ttf',
+    ]
+    f1 = f2 = None
+    for fp in font_paths:
+        try:
+            f1 = ImageFont.truetype(fp, 36 * k)
+            f2 = ImageFont.truetype(fp, 16 * k)
+            break
+        except OSError:
+            continue
+    if f1 is None:
         f1 = f2 = ImageFont.load_default()
-    d.text((168 * k, 26 * k), 'WOLF UNIT', font=f1, fill=255)
+    d.text((168 * k, 22 * k), 'MORTAL', font=f1, fill=255)
+    d.text((168 * k, 62 * k), 'KOMBAT 3', font=f1, fill=255)
     d.rectangle([170 * k, 112 * k, 500 * k, 115 * k], fill=160)
-    d.text((170 * k, 122 * k), 'ARCADE   1994 - 1997', font=f2, fill=200)
+    d.text((170 * k, 122 * k), 'MK3 + UMK3 + UMK3+ + MK TRILOGY', font=f2, fill=230)
     img = big.resize((W, H), Image.LANCZOS)
     data = to_pocket_bin(img)
     assert len(data) == W * H * 2

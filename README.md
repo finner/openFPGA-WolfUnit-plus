@@ -8,7 +8,7 @@ DMA blitter, and DCS sound on an ADSP-2105.
 
 The Pocket port itself is EmDav's
 [openFPGA-MortalKombat3](https://github.com/emdavfpga-code/openFPGA-MortalKombat3).
-This tree keeps that port and adds **Mortal Kombat Trilogy (USA)**, using the
+This tree keeps that port and adds **Mortal Kombat Trilogy (RC2)**, using the
 wide ROM layout from
 [strygo's wolfunit-mkt](https://github.com/strygo/wolfunit-mkt) (a fork of
 [blahm1d's Wolf Unit core](https://github.com/blahm1d/MiSTer-cores)).
@@ -18,10 +18,10 @@ Packaged games, under Arcade > Wolf Unit+:
 - Ultimate Mortal Kombat 3 (rev 1.2)
 - Ultimate Mortal Kombat 3 Plus (Beta 2)
 - Mortal Kombat 3 (rev 2.1)
-- Mortal Kombat Trilogy (USA), from a `mk3trlgy.zip` you build with the
+- Mortal Kombat Trilogy (RC2), from a `mk3trlgy.zip` you build with the
   Trilogy arcade-backport kit (not included)
 
-Version 0.1.5. MK3 and UMK3 were tested on hardware by EmDav (full speed,
+Version 0.1.6. MK3 and UMK3 were tested on hardware by EmDav (full speed,
 sound, saves, DIP switches). Trilogy boots on hardware from that same port
 with the wide-mode changes in this tree. See `CHANGELOG.md`.
 
@@ -50,7 +50,8 @@ with the wide-mode changes in this tree. See `CHANGELOG.md`.
 ## Installing (players)
 Download [release.zip](https://github.com/finner/openFPGA-WolfUnit-plus/releases/latest/download/release.zip)
 and unzip it onto the root of the SD card. The zip is the core, the platform,
-the ROM builder, and the Plus Beta 2 save. It does not contain game ROMs.
+the ROM builder, and an optional Plus Beta 2 save. It does not contain game
+ROMs. Unzipping does not install that save.
 
 Build each `.rom` from your own files. The instructions, `build_rom.py`, and
 the `.mra` recipes are in `Assets/wolfunit/common/` and
@@ -59,7 +60,7 @@ the `.mra` recipes are in `Assets/wolfunit/common/` and
 - Ultimate Mortal Kombat 3 (rev 1.2) from `umk3.zip`
 - Ultimate Mortal Kombat 3 Plus (Beta 2) from `umk3pb2.zip` and `umk3.zip`, saved as `umk3pb2.rom`
 - Mortal Kombat 3 (rev 2.1) from `mk3.zip`
-- Mortal Kombat Trilogy (USA) from the converted `mk3trlgy.zip`
+- Mortal Kombat Trilogy (RC2) from the converted `mk3trlgy.zip`
 
 See `Assets/wolfunit/common/README.txt` for the commands.
 
@@ -68,25 +69,18 @@ The Pocket writes CMOS saves to
 `Saves/wolfunit/EmDav.WolfUnit+/<setname>.sav` (49,152 bytes). Plus Beta 2
 uses `umk3pb2.sav`.
 
-This release includes that Plus Beta 2 save. Unzip `release.zip` at the SD-card
-root, or copy the file yourself:
+`release.zip` includes `optional_saves/umk3pb2.sav`. Unzipping the zip does
+**not** put that file in the save folder. Copy it only if you want the hidden
+characters already unlocked:
 
-`Saves/wolfunit/EmDav.WolfUnit+/umk3pb2.sav`
+1. Open or create `Saves/wolfunit/EmDav.WolfUnit+/` on the SD card.
+2. Copy `optional_saves/umk3pb2.sav` to
+   `Saves/wolfunit/EmDav.WolfUnit+/umk3pb2.sav`.
+3. Start **Ultimate Mortal Kombat 3 Plus (Beta 2)**.
 
-The note in that folder says the same thing. Start
-**Ultimate Mortal Kombat 3 Plus (Beta 2)** after the copy. If a save is already
-there, back it up first: the included file replaces it.
-
-An FBNeo save such as `umk3p.fs` is not a Pocket save. Convert it, then copy
-the result onto the SD card:
-
-```
-python3 src/tools/fs_to_sav.py umk3p.fs -o umk3pb2.sav
-```
-
-Put `umk3pb2.sav` in `Saves/wolfunit/EmDav.WolfUnit+/` on the SD card.
-Create that folder if the Pocket has not written a save yet. The packaged
-copy of the converter is `Assets/wolfunit/common/rom_builder/fs_to_sav.py`.
+If you want to unlock the hidden characters the traditional way, with the
+Ultimate Mortal Kombat code, do not copy the file. The same instructions are
+in `optional_saves/README.txt`.
 
 ## Building the bitstream (developers)
 1. Quartus Prime Lite 23.1, or 22.1, with Cyclone V device support.

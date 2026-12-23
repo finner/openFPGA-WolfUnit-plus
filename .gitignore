@@ -1,7 +1,7 @@
 # Game ROM images. Build these locally; never commit them.
 *.rom
 *.sav
-!dist/Saves/wolfunit/EmDav.WolfUnit+/umk3pb2.sav
+!dist/optional_saves/umk3pb2.sav
 *.zip
 
 # Quartus build products. The Pocket bitstream is dist/Cores/EmDav.WolfUnit/bitstream.rbf_r.

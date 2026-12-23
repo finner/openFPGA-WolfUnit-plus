@@ -9,7 +9,7 @@
             "description": "Wolf Unit+. EmDav port of Gm0rk. UMK3+ Beta 2 and Trilogy.",
             "author": "EmDav",
             "url": "https://github.com/finner/openFPGA-WolfUnit-plus",
-            "version": "0.1.5",
+            "version": "0.1.6",
             "date_release": "2026-12-23"
         },
         "framework": {

@@ -28,10 +28,8 @@ Core `EmDav.WolfUnit+`, platform `wolfunit`. The package is generated: edit
     Presets/EmDav.WolfUnit+/Interact/wolfunit/EmDav.WolfUnit+/<Game name>.json   DIP switches per game
     Presets/EmDav.WolfUnit+/Input/wolfunit/EmDav.WolfUnit+/<Game name>.json      button labels per game
     Saves/wolfunit/EmDav.WolfUnit+/<setname>.sav          created by the Pocket (CMOS)
-                                                          FBNeo .fs saves convert with
-                                                          src/tools/fs_to_sav.py
-    Saves/wolfunit/EmDav.WolfUnit+/umk3pb2.sav            included Plus Beta 2 save
-    Saves/wolfunit/EmDav.WolfUnit+/README.txt             where that save goes
+    optional_saves/umk3pb2.sav                            optional Plus Beta 2 save
+    optional_saves/README.txt                             copy instructions; not installed by unzip
 
 When you copy files onto the card by hand, delete the five catalog caches in
 `/System/` (`core_viewby_platform.bin`, `corelist_cache.bin`, `cores_cache.bin`,

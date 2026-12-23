@@ -15,7 +15,7 @@ copy), not the PlayStation disc and not the raw MAME zips.
       umk3pb2.zip and umk3.zip -> umk3pb2.rom
   Mortal Kombat 3 (rev 2.1)
       mk3.zip -> mk3.rom (26,222,592 bytes)
-  Mortal Kombat Trilogy (USA)
+  Mortal Kombat Trilogy (RC2)
       mk3trlgy.zip -> mk3trlgy.rom (44,040,192 bytes)
 
 Steps (Windows example; use python3 on Mac/Linux):
@@ -42,27 +42,16 @@ Saves (settings, audits, high scores) are written when you quit the core,
 to /Saves/wolfunit/EmDav.WolfUnit+/<game>.sav (49,152 bytes). If the
 core ever refuses to start, delete that .sav to start fresh.
 
-This package includes the Plus Beta 2 save. It belongs here on the SD card:
+This package includes an optional Plus Beta 2 save at
+optional_saves/umk3pb2.sav. Unzipping release.zip does not install it.
 
-  Saves/wolfunit/EmDav.WolfUnit+/umk3pb2.sav
+Copy it only if you want the hidden characters already unlocked:
 
-Unzipping release.zip at the SD-card root puts it there. If that file is
-already on the card, back it up before you replace it. Then start
-Ultimate Mortal Kombat 3 Plus (Beta 2).
-
-To use an FBNeo save on the Pocket, convert it first. An FBNeo file such as
-umk3p.fs is compressed and is not the Pocket format. Plus Beta 2 loads
-umk3pb2.sav, even when the FBNeo file is named umk3p.fs.
-
-  1. Copy your .fs file into the rom_builder folder.
-  2. Run:
-       python fs_to_sav.py umk3p.fs -o umk3pb2.sav
-  3. Copy umk3pb2.sav to the SD card:
+  1. Open or create Saves/wolfunit/EmDav.WolfUnit+/ on the SD card.
+  2. Copy optional_saves/umk3pb2.sav to
        Saves/wolfunit/EmDav.WolfUnit+/umk3pb2.sav
-     Create that folder if it is not there yet.
-  4. Start Ultimate Mortal Kombat 3 Plus (Beta 2). The core loads
-     umk3pb2.sav from that folder.
+  3. Start Ultimate Mortal Kombat 3 Plus (Beta 2).
 
-The same steps work for the other games: convert the FBNeo .fs, name the
-output after the Pocket ROM (umk3.sav, mk3.sav, mk3trlgy.sav), and put it
-in Saves/wolfunit/EmDav.WolfUnit+/.
+If you want to unlock the hidden characters the traditional way, with the
+Ultimate Mortal Kombat code, do not copy the file. See
+optional_saves/README.txt.
