@@ -9,11 +9,11 @@
         "data_slots": [
             {
                 "id": 1,
-                "filename": "Ultimate Mortal Kombat 3 Plus (Beta 2).rom"
+                "filename": "umk3pb2.rom"
             },
             {
                 "id": 2,
-                "filename": "Ultimate Mortal Kombat 3 Plus (Beta 2).sav"
+                "filename": "umk3pb2.sav"
             }
         ],
         "memory_writes": [

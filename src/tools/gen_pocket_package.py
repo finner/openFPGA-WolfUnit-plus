@@ -30,8 +30,8 @@ AUTHOR = 'EmDav'                 # folder prefix; do not change or saves move
 CORE = 'WolfUnit+'
 CORE_DIR = AUTHOR + '.' + CORE
 PLATFORM = 'wolfunit'
-VERSION = '0.1.4'
-DATE = '2026-12-21'
+VERSION = '0.1.5'
+DATE = '2026-12-23'
 URL = 'https://github.com/finner/openFPGA-WolfUnit-plus'
 
 # ------------------------------------------------------------------ interfaces
@@ -75,7 +75,7 @@ DSW_DEFAULT = {G_MK3: 0xFD7D, G_UMK3: 0xFD7D, G_WWF: 0x7FFD, G_OPENICE: 0xEBBE,
 # (instance name = MRA name, setname, game id, MRA config bytes 1-8 = gfx slots, primary)
 GAMES = [
     ('Ultimate Mortal Kombat 3 (rev 1.2)', 'umk3', G_UMK3, '00 01 02 03 FF 04 FF FF', True),
-    ('Ultimate Mortal Kombat 3 Plus (Beta 2)', 'Ultimate Mortal Kombat 3 Plus (Beta 2)', G_UMK3, '00 01 02 03 04 05 FF FF', True),
+    ('Ultimate Mortal Kombat 3 Plus (Beta 2)', 'umk3pb2', G_UMK3, '00 01 02 03 04 05 FF FF', True),
     ('Mortal Kombat Trilogy (USA)', 'mk3trlgy', G_UMK3, '00 01 02 03 04 05 06 07', True),
     ('Ultimate Mortal Kombat 3 (rev 1.1)', 'umk3r11', G_UMK3, '00 01 02 03 FF 04 FF FF', False),
     ('Ultimate Mortal Kombat 3 (rev 1.0)', 'umk3r10', G_UMK3, '00 01 02 03 FF 04 FF FF', False),
@@ -417,7 +417,7 @@ graphics 32 MB at 0xA00000.
 3. Copy the result here under the file name the game's entry expects:
 
      umk3.rom           Ultimate Mortal Kombat 3 (rev 1.2)
-     Ultimate Mortal Kombat 3 Plus (Beta 2).rom   from umk3pb2.zip and umk3.zip
+     umk3pb2.rom   Ultimate Mortal Kombat 3 Plus (Beta 2), from umk3pb2.zip and umk3.zip
      mk3trlgy.rom  Mortal Kombat Trilogy (USA), from the converted mk3trlgy.zip
      umk3r11.rom   Ultimate Mortal Kombat 3 (rev 1.1)
      umk3r10.rom   Ultimate Mortal Kombat 3 (rev 1.0)
@@ -441,6 +441,18 @@ Pocket to /Saves/wolfunit/EmDav.WolfUnit+/<setname>.sav, 49152 bytes.
 A MiSTer .nvm file of this core can be used if its byte order matches (to
 be confirmed on hardware). A .sav of any other size stops the core from
 starting; delete it to start with a fresh CMOS.
+
+This package includes umk3pb2.sav. Put it at
+Saves/wolfunit/EmDav.WolfUnit+/umk3pb2.sav on the SD card.
+
+An FBNeo .fs save is compressed and is not a Pocket .sav. Convert it with
+fs_to_sav.py, then copy the result to the Saves folder above. Plus Beta 2
+loads umk3pb2.sav:
+
+  python3 fs_to_sav.py umk3p.fs -o umk3pb2.sav
+
+Name the output after the Pocket ROM: umk3.sav, mk3.sav, umk3pb2.sav,
+mk3trlgy.sav.
 
 No ROM data is distributed with this core.
 """

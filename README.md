@@ -21,9 +21,9 @@ Packaged games, under Arcade > Wolf Unit+:
 - Mortal Kombat Trilogy (USA), from a `mk3trlgy.zip` you build with the
   Trilogy arcade-backport kit (not included)
 
-Version 0.1.4. MK3 and UMK3 were tested on hardware by EmDav (full speed,
+Version 0.1.5. MK3 and UMK3 were tested on hardware by EmDav (full speed,
 sound, saves, DIP switches). Trilogy boots on hardware from that same port
-with the wide-mode changes in this tree.
+with the wide-mode changes in this tree. See `CHANGELOG.md`.
 
 ## Credits
 - **Gm0rk** — the MiSTer Wolf Unit core this port is built on (CPU, blitter,
@@ -50,18 +50,43 @@ with the wide-mode changes in this tree.
 ## Installing (players)
 Download [release.zip](https://github.com/finner/openFPGA-WolfUnit-plus/releases/latest/download/release.zip)
 and unzip it onto the root of the SD card. The zip is the core, the platform,
-and the ROM builder. It does not contain game ROMs.
+the ROM builder, and the Plus Beta 2 save. It does not contain game ROMs.
 
 Build each `.rom` from your own files. The instructions, `build_rom.py`, and
 the `.mra` recipes are in `Assets/wolfunit/common/` and
 `Assets/wolfunit/common/rom_builder/` after you unzip:
 
 - Ultimate Mortal Kombat 3 (rev 1.2) from `umk3.zip`
-- Ultimate Mortal Kombat 3 Plus (Beta 2) from `umk3pb2.zip` and `umk3.zip`, saved as `Ultimate Mortal Kombat 3 Plus (Beta 2).rom`
+- Ultimate Mortal Kombat 3 Plus (Beta 2) from `umk3pb2.zip` and `umk3.zip`, saved as `umk3pb2.rom`
 - Mortal Kombat 3 (rev 2.1) from `mk3.zip`
 - Mortal Kombat Trilogy (USA) from the converted `mk3trlgy.zip`
 
 See `Assets/wolfunit/common/README.txt` for the commands.
+
+## Saves
+The Pocket writes CMOS saves to
+`Saves/wolfunit/EmDav.WolfUnit+/<setname>.sav` (49,152 bytes). Plus Beta 2
+uses `umk3pb2.sav`.
+
+This release includes that Plus Beta 2 save. Unzip `release.zip` at the SD-card
+root, or copy the file yourself:
+
+`Saves/wolfunit/EmDav.WolfUnit+/umk3pb2.sav`
+
+The note in that folder says the same thing. Start
+**Ultimate Mortal Kombat 3 Plus (Beta 2)** after the copy. If a save is already
+there, back it up first: the included file replaces it.
+
+An FBNeo save such as `umk3p.fs` is not a Pocket save. Convert it, then copy
+the result onto the SD card:
+
+```
+python3 src/tools/fs_to_sav.py umk3p.fs -o umk3pb2.sav
+```
+
+Put `umk3pb2.sav` in `Saves/wolfunit/EmDav.WolfUnit+/` on the SD card.
+Create that folder if the Pocket has not written a save yet. The packaged
+copy of the converter is `Assets/wolfunit/common/rom_builder/fs_to_sav.py`.
 
 ## Building the bitstream (developers)
 1. Quartus Prime Lite 23.1, or 22.1, with Cyclone V device support.

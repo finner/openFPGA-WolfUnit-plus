@@ -1,6 +1,6 @@
 <misterromdescription>
     <name>Ultimate Mortal Kombat 3 Plus (Beta 2)</name>
-    <setname>umk3pb2p</setname>
+    <setname>umk3pb2</setname>
 
     <!-- UMK3 configuration descriptor, using the proven Beta 1 layout -->
     <rom index="1">

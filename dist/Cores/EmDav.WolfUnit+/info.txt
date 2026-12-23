@@ -1,5 +1,5 @@
 Wolf Unit+ for Analogue Pocket
-Version 0.1.4 (2026-12-21)
+Version 0.1.5 (2026-12-23)
 
 Games: Ultimate Mortal Kombat 3 (rev 1.2),
 Ultimate Mortal Kombat 3 Plus (Beta 2),

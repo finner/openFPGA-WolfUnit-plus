@@ -12,7 +12,7 @@ copy), not the PlayStation disc and not the raw MAME zips.
   Ultimate Mortal Kombat 3 (rev 1.2)
       umk3.zip -> umk3.rom (27,271,168 bytes)
   Ultimate Mortal Kombat 3 Plus (Beta 2)
-      umk3pb2.zip and umk3.zip -> Ultimate Mortal Kombat 3 Plus (Beta 2).rom
+      umk3pb2.zip and umk3.zip -> umk3pb2.rom
   Mortal Kombat 3 (rev 2.1)
       mk3.zip -> mk3.rom (26,222,592 bytes)
   Mortal Kombat Trilogy (USA)
@@ -28,7 +28,7 @@ Steps (Windows example; use python3 on Mac/Linux):
      in File Explorer, type cmd in the address bar, press Enter).
   3. Run:
        python build_rom.py "Ultimate Mortal Kombat 3 (rev 1.2).mra" umk3.zip -o ..\umk3.rom
-       python build_rom.py "Ultimate Mortal Kombat 3 Plus (Beta 2).mra" umk3pb2.zip umk3.zip -o "..\Ultimate Mortal Kombat 3 Plus (Beta 2).rom"
+       python build_rom.py umk3pb2.mra umk3pb2.zip umk3.zip -o ..\umk3pb2.rom
        python build_rom.py "Mortal Kombat 3 (rev 2.1).mra" mk3.zip -o ..\mk3.rom
        python build_rom.py "Mortal Kombat Trilogy (USA).mra" mk3trlgy.zip -o ..\mk3trlgy.rom
      The tool checks every ROM chip by CRC and stops with a message if one
@@ -41,3 +41,28 @@ On the Pocket the games are under Arcade > Wolf Unit+.
 Saves (settings, audits, high scores) are written when you quit the core,
 to /Saves/wolfunit/EmDav.WolfUnit+/<game>.sav (49,152 bytes). If the
 core ever refuses to start, delete that .sav to start fresh.
+
+This package includes the Plus Beta 2 save. It belongs here on the SD card:
+
+  Saves/wolfunit/EmDav.WolfUnit+/umk3pb2.sav
+
+Unzipping release.zip at the SD-card root puts it there. If that file is
+already on the card, back it up before you replace it. Then start
+Ultimate Mortal Kombat 3 Plus (Beta 2).
+
+To use an FBNeo save on the Pocket, convert it first. An FBNeo file such as
+umk3p.fs is compressed and is not the Pocket format. Plus Beta 2 loads
+umk3pb2.sav, even when the FBNeo file is named umk3p.fs.
+
+  1. Copy your .fs file into the rom_builder folder.
+  2. Run:
+       python fs_to_sav.py umk3p.fs -o umk3pb2.sav
+  3. Copy umk3pb2.sav to the SD card:
+       Saves/wolfunit/EmDav.WolfUnit+/umk3pb2.sav
+     Create that folder if it is not there yet.
+  4. Start Ultimate Mortal Kombat 3 Plus (Beta 2). The core loads
+     umk3pb2.sav from that folder.
+
+The same steps work for the other games: convert the FBNeo .fs, name the
+output after the Pocket ROM (umk3.sav, mk3.sav, mk3trlgy.sav), and put it
+in Saves/wolfunit/EmDav.WolfUnit+/.
