@@ -51,6 +51,8 @@ module pad_map
     input  wire        test_sw,        // service menu switch (interact)
     input  wire        svc_sw,         // service credit switch (interact, held)
     input  wire        tilt_sw,        // slam tilt switch (interact, held)
+    input  wire        ejb_p1_block,   // EJB Menu code: board P1 Block
+    input  wire        ejb_p2_block,   // EJB Menu code: board P2 Block
 
     output reg  [15:0] in0_n,          // to midway_wunit in0 (active low)
     output reg  [15:0] in1_n,          // to midway_wunit in1
@@ -103,6 +105,10 @@ endfunction
 reg [15:0] in0, in1, in2;
 always @(*) begin
     in0 = {byte0(p2, layout), byte0(p1, layout)};
+    if (layout == L_MK) begin
+        in0[5]  = in0[5]  | ejb_p1_block;   // P1 Block
+        in0[13] = in0[13] | ejb_p2_block;   // P2 Block
+    end
     case (layout)
         L_MK, L_WWF: in1 = {8'h00, nib1(p2, layout), nib1(p1, layout)};
         L_4P:        in1 = {byte0(p4, layout), byte0(p3, layout)};

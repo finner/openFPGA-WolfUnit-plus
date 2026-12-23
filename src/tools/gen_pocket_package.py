@@ -30,7 +30,7 @@ AUTHOR = 'EmDav'                 # folder prefix; do not change or saves move
 CORE = 'WolfUnit+'
 CORE_DIR = AUTHOR + '.' + CORE
 PLATFORM = 'wolfunit'
-VERSION = '0.1.6'
+VERSION = '0.1.7'
 DATE = '2026-12-23'
 URL = 'https://github.com/finner/openFPGA-WolfUnit-plus'
 
@@ -64,6 +64,7 @@ IA_SERVICE = IA + 0x08    # action: write 1 -> service credit held ~8 frames
 IA_TILT = IA + 0x0C       # action: write 1 -> slam tilt ~8 frames (reserved, no menu entry)
 IA_ASPECT = IA + 0x10     # [1:0] scaler slot for the end-of-line word (agent 3)
 IA_PAUSE = IA + 0x14      # [0] pause the board while the Pocket menu is open (default 1)
+IA_EJB = IA + 0x40        # action: write 1 -> play the UMK3 EJB Menu Block code
 IA_DSWX = IA + 0x20       # 8 words 0x20..0x3C: [15:0] XOR masks;
                           # DSW = CFG_DSW ^ X0 ^ X1 ^ ... ^ X7 (all zero = MAME default)
 
@@ -76,7 +77,7 @@ DSW_DEFAULT = {G_MK3: 0xFD7D, G_UMK3: 0xFD7D, G_WWF: 0x7FFD, G_OPENICE: 0xEBBE,
 GAMES = [
     ('Ultimate Mortal Kombat 3 (rev 1.2)', 'umk3', G_UMK3, '00 01 02 03 FF 04 FF FF', True),
     ('Ultimate Mortal Kombat 3 Plus (Beta 2)', 'umk3pb2', G_UMK3, '00 01 02 03 04 05 FF FF', True),
-    ('Mortal Kombat Trilogy (RC2)', 'mk3trlgy', G_UMK3, '00 01 02 03 04 05 06 07', True),
+    ('Mortal Kombat Trilogy (rev 1.0 RC2)', 'mk3trlgy', G_UMK3, '00 01 02 03 04 05 06 07', True),
     ('Ultimate Mortal Kombat 3 (rev 1.1)', 'umk3r11', G_UMK3, '00 01 02 03 FF 04 FF FF', False),
     ('Ultimate Mortal Kombat 3 (rev 1.0)', 'umk3r10', G_UMK3, '00 01 02 03 FF 04 FF FF', False),
     ('Ultimate Mortal Kombat 3 (Plus Beta II, hack)', 'umk3p', G_UMK3, '00 01 02 03 04 05 FF FF', False),
@@ -293,8 +294,11 @@ def generic_vars():
     ]
 
 
-def interact_json(family=None):
+def interact_json(family=None, ejb=False):
     v = generic_vars()
+    if ejb:
+        v.insert(2, {'name': 'EJB Menu', 'id': 6, 'type': 'action', 'enabled': True,
+                     'address': h(IA_EJB), 'value': 1, 'writeonly': True})
     if family:
         for i, (name, opts) in enumerate(DIPS[family]):
             assert i < 8
@@ -317,7 +321,7 @@ CFG_REGS = {
     'Mortal Kombat 3 (rev 2.1)': [0x03020100, 0xFFFFFF04, 0x000007CA, 0x00000000, 0x00000000, 0x0000FD7D, 0x00000000],
     # Trilogy: wide bit and identity gfx slots. The Pocket accepts 16 instance
     # memory writes; attract/stage/level are hardwired off in this build.
-    'Mortal Kombat Trilogy (RC2)': [0x03020100, 0x07060504, 0x000007CA, 0x0000000A, 0x00000000, 0x0000FD7D, 0x00000001],
+    'Mortal Kombat Trilogy (rev 1.0 RC2)': [0x03020100, 0x07060504, 0x000007CA, 0x0000000A, 0x00000000, 0x0000FD7D, 0x00000001],
     'NBA Hangtime (ver L1.1 4-16-96)': [0x03020100, 0xFFFF04FF, 0x000007CC, 0x00000000, 0x00000000, 0x00007F7D, 0x00000024],
     'NBA Hangtime (ver L1.2 8-29-96)': [0x03020100, 0xFFFF04FF, 0x000007CC, 0x00000000, 0x00000000, 0x00007F7D, 0x00000024],
     'NBA Hangtime (ver L1.3 10-10-96)': [0x03020100, 0xFFFF04FF, 0x000007CC, 0x00000000, 0x00000000, 0x00007F7D, 0x00000024],
@@ -418,7 +422,7 @@ graphics 32 MB at 0xA00000.
 
      umk3.rom           Ultimate Mortal Kombat 3 (rev 1.2)
      umk3pb2.rom   Ultimate Mortal Kombat 3 Plus (Beta 2), from umk3pb2.zip and umk3.zip
-     mk3trlgy.rom  Mortal Kombat Trilogy (RC2), from the converted mk3trlgy.zip
+     mk3trlgy.rom  Mortal Kombat Trilogy (rev 1.0 RC2), from the converted mk3trlgy.zip
      umk3r11.rom   Ultimate Mortal Kombat 3 (rev 1.1)
      umk3r10.rom   Ultimate Mortal Kombat 3 (rev 1.0)
      umk3p.rom     Ultimate Mortal Kombat 3 (Plus Beta II, hack)
@@ -578,7 +582,7 @@ def main(argv):
     for name, setname, gid, gfx, _primary in GAMES:
         dump(os.path.join(adir, name + '.json'), instance_json(setname, gid, gfx, name))
         dump(os.path.join(out, 'Presets', CORE_DIR, 'Interact', rel, name + '.json'),
-             interact_json(FAMILY[gid]))
+             interact_json(FAMILY[gid], ejb=(setname in ('umk3', 'umk3pb2'))))
         dump(os.path.join(out, 'Presets', CORE_DIR, 'Input', rel, name + '.json'),
              input_json(BTN_FAMILY[gid]))
     print('package written to', out, '(%d games)' % len(GAMES))

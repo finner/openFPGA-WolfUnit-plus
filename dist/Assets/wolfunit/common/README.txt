@@ -15,7 +15,7 @@ copy), not the PlayStation disc and not the raw MAME zips.
       umk3pb2.zip and umk3.zip -> umk3pb2.rom
   Mortal Kombat 3 (rev 2.1)
       mk3.zip -> mk3.rom (26,222,592 bytes)
-  Mortal Kombat Trilogy (RC2)
+  Mortal Kombat Trilogy (rev 1.0 RC2)
       mk3trlgy.zip -> mk3trlgy.rom (44,040,192 bytes)
 
 Steps (Windows example; use python3 on Mac/Linux):

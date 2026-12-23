@@ -22,6 +22,8 @@
 //    0x20000020-0x2000003C  DSW_X0..X7  RW [15:0]: eight DIP XOR words.
 //                            Board DSW = cfg_dsw (per-game MAME default) ^
 //                            X0 ^ ... ^ X7; all 0 = MAME defaults.
+//    0x20000040  EJB         W: bit0=1 -> play the UMK3 EJB Menu Block code
+//                            (P1/P2 Block presses, attract mode). "action".
 //
 //  Level settings cross to clk_sys as one bus with a continuous request /
 //  acknowledge handshake (held stable while crossing; KB-009). Action
@@ -51,13 +53,17 @@ module settings_regs
     input  wire        clk_sys,
     input  wire [15:0] dsw_default,     // clk_sys: per-game MAME default DIP word
     input  wire        run_en,          // game running (not paused): times the held switches
+    input  wire        reset,           // board reset: abort an EJB code in progress
+    input  wire        vid_vb,          // board vblank, clk_sys: one rising edge per frame
     output reg  [15:0] dsw,             // to midway_wunit dsw (registered)
     output reg         test_sw,
     output reg         swap,
     output reg   [1:0] scaler_slot,     // Screen Shape (quasi-static)
     output reg         pause_in_menu,
     output wire        svc_sw,
-    output wire        tilt_sw
+    output wire        tilt_sw,
+    output wire        ejb_p1_block,
+    output wire        ejb_p2_block
 );
 
 // ------------------------------------------------------------ clk_74a registers
@@ -67,7 +73,7 @@ reg  [1:0] r_screen  = 2'd0;
 reg        r_pmenu   = 1'b1;
 reg        r_alt     = 1'b0;
 reg [15:0] r_x [0:7];
-reg        t_svc = 1'b0, t_tilt = 1'b0;    // pulse toggles
+reg        t_svc = 1'b0, t_tilt = 1'b0, t_ejb = 1'b0;    // pulse toggles
 reg [15:0] rst_cnt = 16'd0;
 integer    xi;
 initial for (xi = 0; xi < 8; xi = xi + 1) r_x[xi] = 16'h0000;
@@ -96,6 +102,7 @@ always @(posedge clk_74a) begin
             6'd7: r_alt     <= bridge_wr_data[0];
             6'd8, 6'd9, 6'd10, 6'd11, 6'd12, 6'd13, 6'd14, 6'd15:
                   r_x[bridge_addr[4:2]] <= bridge_wr_data[15:0];
+            6'd16: if (bridge_wr_data[0]) t_ejb <= ~t_ejb;   // 0x20000040
             default: ;
         endcase
     end
@@ -170,6 +177,88 @@ always @(posedge clk_sys) begin
 end
 assign svc_sw  = (svc_cnt  != 7'd0);
 assign tilt_sw = (tilt_cnt != 7'd0);
+
+// ------------------------------------------------------------ EJB Menu code
+// TCRF UMK3 attract-mode code, also present in Plus Beta 2:
+//   P1 Block x5, P2 x10, P1 x3, P2 x1, P1 x2, P2 x2, P1 x3, P2 x3
+// Each press is held 2 frames and released 2 frames, so presses stay inside
+// the 16-frame window. The sequence waits while the board is paused and
+// aborts on reset. It does nothing useful outside attract mode.
+reg [2:0] p_ejb_s = 3'd0;
+always @(posedge clk_sys) p_ejb_s <= {p_ejb_s[1:0], t_ejb};
+wire go_ejb = p_ejb_s[2] ^ p_ejb_s[1];
+
+reg vb_d = 1'b0;
+always @(posedge clk_sys) vb_d <= vid_vb;
+wire frame = vid_vb & ~vb_d;
+
+// 0 = P1 Block, 1 = P2 Block. Index 0 is the first press.
+function automatic ejb_is_p2(input [4:0] i);
+    begin
+        case (i)
+            5'd0,  5'd1,  5'd2,  5'd3,  5'd4:  ejb_is_p2 = 1'b0; // P1 x5
+            5'd5,  5'd6,  5'd7,  5'd8,  5'd9,
+            5'd10, 5'd11, 5'd12, 5'd13, 5'd14: ejb_is_p2 = 1'b1; // P2 x10
+            5'd15, 5'd16, 5'd17:               ejb_is_p2 = 1'b0; // P1 x3
+            5'd18:                             ejb_is_p2 = 1'b1; // P2 x1
+            5'd19, 5'd20:                      ejb_is_p2 = 1'b0; // P1 x2
+            5'd21, 5'd22:                      ejb_is_p2 = 1'b1; // P2 x2
+            5'd23, 5'd24, 5'd25:               ejb_is_p2 = 1'b0; // P1 x3
+            default:                           ejb_is_p2 = 1'b1; // P2 x3
+        endcase
+    end
+endfunction
+
+reg        ejb_armed = 1'b0;   // requested, waiting for the game to run
+reg        ejb_run   = 1'b0;
+reg        ejb_press = 1'b0;
+reg  [4:0] ejb_idx   = 5'd0;
+reg  [1:0] ejb_frames = 2'd0;
+reg        ejb_p2    = 1'b0;
+
+always @(posedge clk_sys) begin
+    if (reset) begin
+        ejb_armed  <= 1'b0;
+        ejb_run    <= 1'b0;
+        ejb_press  <= 1'b0;
+        ejb_idx    <= 5'd0;
+        ejb_frames <= 2'd0;
+        ejb_p2     <= 1'b0;
+    end else begin
+        if (go_ejb) begin
+            ejb_armed  <= 1'b1;
+            ejb_run    <= 1'b0;
+            ejb_press  <= 1'b0;
+            ejb_idx    <= 5'd0;
+            ejb_frames <= 2'd0;
+        end else if (ejb_armed && run_en) begin
+            ejb_armed  <= 1'b0;
+            ejb_run    <= 1'b1;
+            ejb_press  <= 1'b1;
+            ejb_idx    <= 5'd0;
+            ejb_p2     <= 1'b0;
+            ejb_frames <= 2'd2;
+        end else if (ejb_run && run_en && frame) begin
+            if (ejb_frames != 2'd1) begin
+                ejb_frames <= ejb_frames - 2'd1;
+            end else if (ejb_press) begin
+                ejb_press  <= 1'b0;
+                ejb_frames <= 2'd2;
+            end else if (ejb_idx == 5'd28) begin
+                ejb_run   <= 1'b0;
+                ejb_press <= 1'b0;
+            end else begin
+                ejb_idx    <= ejb_idx + 5'd1;
+                ejb_p2     <= ejb_is_p2(ejb_idx + 5'd1);
+                ejb_press  <= 1'b1;
+                ejb_frames <= 2'd2;
+            end
+        end
+    end
+end
+
+assign ejb_p1_block = ejb_run & ejb_press & ~ejb_p2 & run_en;
+assign ejb_p2_block = ejb_run & ejb_press &  ejb_p2 & run_en;
 
 endmodule
 `default_nettype wire

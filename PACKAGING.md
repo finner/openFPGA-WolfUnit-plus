@@ -80,6 +80,7 @@ Defaults: MK3/UMK3 0xFD7D, WWF 0x7FFD, Hangtimes 0x7F7D, Open Ice 0xEBBE, Rampag
 | 0x2000000C | 0 | Tilt (action) | reserved, no menu entry |
 | 0x20000010 | 1:0 | Screen Shape (list 0/1/2) | scaler slot for the end-of-line word (agent 3) |
 | 0x20000014 | 0 | Pause in Menu (check, default 1) | pause board while `osnotify_inmenu` |
+| 0x20000040 | 0 | EJB Menu (action, writes 1) | UMK3 1.2 and Plus Beta 2: play the attract-mode Block code |
 | 0x20000020-0x2000003C | 15:0 | DIP XOR words 0-7 (lists) | DSW = cfg[0x10000014] ^ X0 ^ ... ^ X7 |
 
 Every non-action register must read back what was written (the Pocket reads

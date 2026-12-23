@@ -574,6 +574,28 @@ function automatic [15:0] cheated(input [15:0] w, input [15:0] m, input [15:0] d
 	cheated = (w & ~m) | d;
 endfunction
 
+// Plus Beta 2 moved the hidden-character unlocks from CMOS adjustments
+// 1Fh-21h to 3Ch-3Eh, but left the EJB / test-menu Enable and Disable
+// Hiddens code writing the old slots. Boot reads word FF81828h: 001Fh on
+// stock UMK3 and Plus Beta 1, 003Ch on Plus Beta 2. When that word is 003Ch,
+// each later write to the old slot bytes is also written to the matching
+// byte of the new slots. The copy uses the free clock after the CPU write,
+// so the ROM read path stays unchanged.
+reg        plus_hid = 1'b0;
+reg        hid_pend = 1'b0;
+reg        hid_wr   = 1'b0;
+reg [14:0] hid_wa;
+reg [15:0] hid_wd;
+always @(posedge clk) begin
+	if (reset)
+		plus_hid <= 1'b0;
+	else if (b_rd && sel_rom && mem_ack && wa == 28'hFF81828 && mem_rdata == 16'h003C)
+		plus_hid <= 1'b1;
+end
+
+wire [14:0] cmos_a = hid_wr ? hid_wa : wa[14:0];
+wire [15:0] cmos_d = hid_wr ? hid_wd : b_wdata;
+
 wire [15:0] pk_line = pk_wa[17:2];     // 8-byte line within the 512 KB
 wire [15:0] pk_old    = cpu_sd_data[{pk_wa[1:0], 4'b0000} +: 16];
 wire [15:0] pk_merged_word = (pk_old & ~pk_mask) | pk_data;
@@ -641,8 +663,8 @@ altsyncram #(
 (
 	// port A: TMS34010
 	.clock0         (clk),
-	.address_a      (wa[14:0]),
-	.data_a         (b_wdata),
+	.address_a      (cmos_a),
+	.data_a         (cmos_d),
 	.wren_a         (cmos_we),
 	.q_a            (cmos_q),
 
@@ -1032,6 +1054,7 @@ always @(posedge clk) begin
 	if (cpu_ce)
 		mem_ack <= 1'b0;
 	cmos_we    <= 1'b0;
+	hid_wr     <= 1'b0;
 	pal_we     <= 1'b0;
 	rc_we      <= 1'b0;
 	mc_we      <= 4'd0;
@@ -1058,6 +1081,8 @@ always @(posedge clk) begin
 		io_ctrl     <= 16'd0;
 		snd_reset   <= 1'b0;
 		cmos_en     <= 1'b0;
+		hid_pend    <= 1'b0;
+		hid_wr      <= 1'b0;
 		c_clr       <= 1'b1;
 		c_clr_a     <= 11'd0;
 		vram_sent   <= 1'b0;
@@ -1080,7 +1105,13 @@ always @(posedge clk) begin
 		case (bstate)
 			// (!pk_done: the clock after a cheat poke the cache's write lands; a
 			// read of that line one clock earlier would still see the old word)
-			S_IDLE: if (req && !c_clr && !pk_done) begin
+			S_IDLE: if (hid_pend) begin
+				// copy the Plus Beta 2 hidden-unlock byte to slots 3Ch-3Eh
+				hid_wr   <= 1'b1;
+				cmos_we  <= 1'b1;
+				hid_pend <= 1'b0;
+			end
+			else if (!hid_wr && req && !c_clr && !pk_done) begin
 				if (b_srt) begin
 					// VRAM shift-register transfer of two rows
 					if (vram_idle) begin
@@ -1111,6 +1142,12 @@ always @(posedge clk) begin
 						if (sel_cmos && cmos_en) begin
 							cmos_we <= 1'b1;
 							cmos_en <= 1'b0;
+							// adjustments 1Fh-21h: bit 14087C0h, 12 bytes, word 014087Ch
+							if (plus_hid && wa >= 28'h014087C && wa <= 28'h0140887) begin
+								hid_pend <= 1'b1;
+								hid_wa   <= wa[14:0] + 15'h074;
+								hid_wd   <= b_wdata;
+							end
 						end
 						if (sel_cmosen)
 							cmos_en <= 1'b1;
@@ -1187,7 +1224,7 @@ always @(posedge clk) begin
 					end
 				end
 			end
-			else if (pk_req && !pk_done && sd_idle && !c_clr && !req) begin
+			else if (!hid_wr && pk_req && !pk_done && sd_idle && !c_clr && !req) begin
 				// a cheat poke, in a clock the CPU has no request: read the
 				// word's line from SDRAM
 				cpu_sd_addr <= RAM_BASE[25:1] + {7'd0, pk_line, 2'b00};

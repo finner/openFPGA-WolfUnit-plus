@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.7 - 2026-12-23
+
+- Ultimate Mortal Kombat 3 (rev 1.2) and Plus Beta 2 have **EJB Menu** in
+  Core Settings. Select it during attract mode to open the hidden EJB menu.
+- Plus Beta 2 **Enable Hiddens** and **Disable Hiddens** now write the
+  unlock slots that Beta 2 actually reads.
+- Confirmed on Analogue Pocket: UMK3 rev 1.2 EJB Menu, and Plus Beta 2
+  EJB Menu **Enable Hiddens**.
+- The Pocket entry for Trilogy is **Mortal Kombat Trilogy (rev 1.0 RC2)**.
+
+Game ROMs are not included.
+
 ## 0.1.6 - 2026-12-23
 
 - The platform image now lists MK3, UMK3, UMK3+, and MK Trilogy.

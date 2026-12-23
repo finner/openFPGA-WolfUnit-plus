@@ -404,6 +404,7 @@ wire [31:0] set_rd_data;
 wire        set_rd_hit;
 wire [15:0] set_dsw;
 wire        set_test_sw, set_swap, set_svc_sw, set_tilt_sw, set_pause_menu;
+wire        set_ejb_p1, set_ejb_p2;
 wire  [1:0] set_scaler_slot;          // Screen Shape -> agent 3's scaler_slot
 reg         menu_a, menu;
 always @(posedge clk_sys) begin menu_a <= osnotify_inmenu; menu <= menu_a; end
@@ -416,9 +417,11 @@ settings_regs isettings
     .rd_data ( set_rd_data ), .rd_hit ( set_rd_hit ),
     .soft_reset_74 ( soft_reset_74 ), .prog_alt_74 ( opt_prog_alt_74 ),   // into agent 1's rom_loader / rom_cfg
     .clk_sys ( clk_sys ), .dsw_default ( cfg_dsw ), .run_en ( ~board_pause & ~reset ),
+    .reset ( reset ), .vid_vb ( vid_vb ),
     .dsw ( set_dsw ), .test_sw ( set_test_sw ), .swap ( set_swap ),
     .scaler_slot ( set_scaler_slot ), .pause_in_menu ( set_pause_menu ),
-    .svc_sw ( set_svc_sw ), .tilt_sw ( set_tilt_sw )
+    .svc_sw ( set_svc_sw ), .tilt_sw ( set_tilt_sw ),
+    .ejb_p1_block ( set_ejb_p1 ), .ejb_p2_block ( set_ejb_p2 )
 );
 
 // ---- pads (Pocket active-high -> board active-low; button table in pad_map.sv)
@@ -430,6 +433,7 @@ pad_map ipads
     .cont1_key ( cont1_key ), .cont2_key ( cont2_key ), .cont3_key ( cont3_key ), .cont4_key ( cont4_key ),
     .layout ( cfg_layout ), .swap ( set_swap ),
     .test_sw ( set_test_sw ), .svc_sw ( set_svc_sw ), .tilt_sw ( set_tilt_sw ),
+    .ejb_p1_block ( set_ejb_p1 ), .ejb_p2_block ( set_ejb_p2 ),
     .in0_n ( pad_in0_n ), .in1_n ( pad_in1_n ), .in2_n ( pad_in2_n )
 );
 
