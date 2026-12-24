@@ -21,7 +21,7 @@ Packaged games, under Arcade > Wolf Unit+:
 - Mortal Kombat Trilogy (rev 1.0 RC2), from a `mk3trlgy.zip` you build with the
   Trilogy arcade-backport kit (not included)
 
-Version 0.1.7. MK3 and UMK3 were tested on hardware by EmDav (full speed,
+Version 0.1.8. MK3 and UMK3 were tested on hardware by EmDav (full speed,
 sound, saves, DIP switches). Trilogy boots on hardware from that same port
 with the wide-mode changes in this tree. See `CHANGELOG.md`.
 
@@ -64,10 +64,11 @@ the `.mra` recipes are in `Assets/wolfunit/common/` and
 
 See `Assets/wolfunit/common/README.txt` for the commands.
 
-Ultimate Mortal Kombat 3 (rev 1.2) and Ultimate Mortal Kombat 3 Plus (Beta 2)
-have **EJB Menu** in Core Settings. Start it from attract mode, not during a
-fight. The core then enters the P1/P2 Block code and opens the hidden EJB menu.
-On Plus Beta 2, **Enable Hiddens** in that menu unlocks the hidden characters.
+Mortal Kombat 3 (rev 2.1), Ultimate Mortal Kombat 3 (rev 1.2), and Ultimate
+Mortal Kombat 3 Plus (Beta 2) have **EJB Menu** in Core Settings. Start it
+from attract mode, not during a fight. The core then enters the P1/P2 Block
+code and opens the hidden EJB menu. On Plus Beta 2, **Enable Hiddens** in
+that menu unlocks the hidden characters. On MK3, **Smoke** unlocks Smoke.
 
 ## Saves
 The Pocket writes CMOS saves to

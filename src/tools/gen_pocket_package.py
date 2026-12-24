@@ -30,8 +30,8 @@ AUTHOR = 'EmDav'                 # folder prefix; do not change or saves move
 CORE = 'WolfUnit+'
 CORE_DIR = AUTHOR + '.' + CORE
 PLATFORM = 'wolfunit'
-VERSION = '0.1.7'
-DATE = '2026-12-23'
+VERSION = '0.1.8'
+DATE = '2026-12-24'
 URL = 'https://github.com/finner/openFPGA-WolfUnit-plus'
 
 # ------------------------------------------------------------------ interfaces
@@ -64,7 +64,7 @@ IA_SERVICE = IA + 0x08    # action: write 1 -> service credit held ~8 frames
 IA_TILT = IA + 0x0C       # action: write 1 -> slam tilt ~8 frames (reserved, no menu entry)
 IA_ASPECT = IA + 0x10     # [1:0] scaler slot for the end-of-line word (agent 3)
 IA_PAUSE = IA + 0x14      # [0] pause the board while the Pocket menu is open (default 1)
-IA_EJB = IA + 0x40        # action: write 1 -> play the UMK3 EJB Menu Block code
+IA_EJB = IA + 0x40        # action: write 1 -> play the MK3/UMK3 EJB Menu Block code
 IA_DSWX = IA + 0x20       # 8 words 0x20..0x3C: [15:0] XOR masks;
                           # DSW = CFG_DSW ^ X0 ^ X1 ^ ... ^ X7 (all zero = MAME default)
 
@@ -582,7 +582,7 @@ def main(argv):
     for name, setname, gid, gfx, _primary in GAMES:
         dump(os.path.join(adir, name + '.json'), instance_json(setname, gid, gfx, name))
         dump(os.path.join(out, 'Presets', CORE_DIR, 'Interact', rel, name + '.json'),
-             interact_json(FAMILY[gid], ejb=(setname in ('umk3', 'umk3pb2'))))
+             interact_json(FAMILY[gid], ejb=(setname in ('mk3', 'umk3', 'umk3pb2'))))
         dump(os.path.join(out, 'Presets', CORE_DIR, 'Input', rel, name + '.json'),
              input_json(BTN_FAMILY[gid]))
     print('package written to', out, '(%d games)' % len(GAMES))

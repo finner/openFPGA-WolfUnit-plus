@@ -22,7 +22,7 @@
 //    0x20000020-0x2000003C  DSW_X0..X7  RW [15:0]: eight DIP XOR words.
 //                            Board DSW = cfg_dsw (per-game MAME default) ^
 //                            X0 ^ ... ^ X7; all 0 = MAME defaults.
-//    0x20000040  EJB         W: bit0=1 -> play the UMK3 EJB Menu Block code
+//    0x20000040  EJB         W: bit0=1 -> play the MK3/UMK3 EJB Menu Block code
 //                            (P1/P2 Block presses, attract mode). "action".
 //
 //  Level settings cross to clk_sys as one bus with a continuous request /
@@ -179,7 +179,7 @@ assign svc_sw  = (svc_cnt  != 7'd0);
 assign tilt_sw = (tilt_cnt != 7'd0);
 
 // ------------------------------------------------------------ EJB Menu code
-// TCRF UMK3 attract-mode code, also present in Plus Beta 2:
+// TCRF MK3/UMK3 attract-mode code, also present in Plus Beta 2:
 //   P1 Block x5, P2 x10, P1 x3, P2 x1, P1 x2, P2 x2, P1 x3, P2 x3
 // Each press is held 2 frames and released 2 frames, so presses stay inside
 // the 16-frame window. The sequence waits while the board is paused and

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.8 - 2026-12-24
+
+- Mortal Kombat 3 (rev 2.1) has **EJB Menu** in Core Settings. Select it
+  during attract mode to open the hidden EJB menu.
+
+Game ROMs are not included.
+
 ## 0.1.7 - 2026-12-23
 
 - Ultimate Mortal Kombat 3 (rev 1.2) and Plus Beta 2 have **EJB Menu** in

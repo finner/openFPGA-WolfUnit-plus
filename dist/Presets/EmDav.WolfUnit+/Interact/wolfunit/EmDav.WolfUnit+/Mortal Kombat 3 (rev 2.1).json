@@ -23,6 +23,15 @@
                 "value_off": 0
             },
             {
+                "name": "EJB Menu",
+                "id": 6,
+                "type": "action",
+                "enabled": true,
+                "address": "0x20000040",
+                "value": 1,
+                "writeonly": true
+            },
+            {
                 "name": "Service Credit",
                 "id": 3,
                 "type": "action",
