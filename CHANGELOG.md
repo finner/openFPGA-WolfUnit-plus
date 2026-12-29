@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.9 - 2026-12-29
+
+- The Pocket entry for Trilogy is **Mortal Kombat Trilogy (rev 1.0 RC3)**.
+- Trilogy MRA CRCs match the RC3 backport zip.
+
+Game ROMs are not included.
+
 ## 0.1.8 - 2026-12-24
 
 - Mortal Kombat 3 (rev 2.1) has **EJB Menu** in Core Settings. Select it

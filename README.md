@@ -8,7 +8,7 @@ DMA blitter, and DCS sound on an ADSP-2105.
 
 The Pocket port itself is EmDav's
 [openFPGA-MortalKombat3](https://github.com/emdavfpga-code/openFPGA-MortalKombat3).
-This tree keeps that port and adds **Mortal Kombat Trilogy (rev 1.0 RC2)**, using the
+This tree keeps that port and adds **Mortal Kombat Trilogy (rev 1.0 RC3)**, using the
 wide ROM layout from
 [strygo's wolfunit-mkt](https://github.com/strygo/wolfunit-mkt) (a fork of
 [blahm1d's Wolf Unit core](https://github.com/blahm1d/MiSTer-cores)).
@@ -18,10 +18,10 @@ Packaged games, under Arcade > Wolf Unit+:
 - Ultimate Mortal Kombat 3 (rev 1.2)
 - Ultimate Mortal Kombat 3 Plus (Beta 2)
 - Mortal Kombat 3 (rev 2.1)
-- Mortal Kombat Trilogy (rev 1.0 RC2), from a `mk3trlgy.zip` you build with the
+- Mortal Kombat Trilogy (rev 1.0 RC3), from a `mk3trlgy.zip` you build with the
   Trilogy arcade-backport kit (not included)
 
-Version 0.1.8. MK3 and UMK3 were tested on hardware by EmDav (full speed,
+Version 0.1.9. MK3 and UMK3 were tested on hardware by EmDav (full speed,
 sound, saves, DIP switches). Trilogy boots on hardware from that same port
 with the wide-mode changes in this tree. See `CHANGELOG.md`.
 
@@ -60,7 +60,7 @@ the `.mra` recipes are in `Assets/wolfunit/common/` and
 - Ultimate Mortal Kombat 3 (rev 1.2) from `umk3.zip`
 - Ultimate Mortal Kombat 3 Plus (Beta 2) from `umk3pb2.zip` and `umk3.zip`, saved as `umk3pb2.rom`
 - Mortal Kombat 3 (rev 2.1) from `mk3.zip`
-- Mortal Kombat Trilogy (rev 1.0 RC2) from the converted `mk3trlgy.zip`
+- Mortal Kombat Trilogy (rev 1.0 RC3) from the converted `mk3trlgy.zip`
 
 See `Assets/wolfunit/common/README.txt` for the commands.
 

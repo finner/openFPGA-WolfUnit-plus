@@ -1,6 +1,6 @@
 <misterromdescription>
 	<name>Mortal Kombat Trilogy (USA)</name>
-	<mratimestamp>20261217</mratimestamp>
+	<mratimestamp>20261228</mratimestamp>
 	<mameversion>0289</mameversion>
 	<setname>mk3trlgy</setname>
 	<year>1994</year>
@@ -20,64 +20,64 @@ The loader stores graphics at SDRAM 0x2000000 when FLAGS[3] is set.
 	</rom>
 	<rom index="0" zip="mk3trlgy.zip" md5="none">
 		<interleave output="16">
-			<part crc="b4af27b0" name="mk3trlgy.u54" map="01"/>
-			<part crc="f8bc5fda" name="mk3trlgy.u63" map="10"/>
+			<part crc="aecbbf21" name="mk3trlgy.u54" map="01"/>
+			<part crc="51dcecee" name="mk3trlgy.u63" map="10"/>
 		</interleave>
-		<part crc="4bcc5351" name="l2.0_mortal_kombat_3_u2_ultimate.u2"/>
+		<part crc="cdc89acc" name="l2.0_mortal_kombat_3_u2_ultimate.u2"/>
 		<part crc="856fe411" name="l1_mortal_kombat_3_u3_music_spch.u3"/>
 		<part crc="428a406f" name="l1_mortal_kombat_3_u4_music_spch.u4"/>
 		<part crc="3b98a09f" name="l1_mortal_kombat_3_u5_music_spch.u5"/>
-		<part crc="74450131" name="mk3trlgy.u6"/>
-		<part crc="4636f7e8" name="mk3trlgy.u7"/>
+		<part crc="18d87e97" name="mk3trlgy.u6"/>
+		<part crc="427e7e70" name="mk3trlgy.u7"/>
 		<part crc="b2df249d" name="mk3trlgy.u8"/>
 		<part crc="956bac74" name="mk3trlgy.u9"/>
 		<interleave output="32">
-			<part crc="79b94667" name="l1_mortal_kombat_3_u133_game_rom.u133" map="0001"/>
-			<part crc="13e95228" name="l1_mortal_kombat_3_u132_game_rom.u132" map="0010"/>
-			<part crc="41001e30" name="l1_mortal_kombat_3_u131_game_rom.u131" map="0100"/>
-			<part crc="49379dd7" name="l1_mortal_kombat_3_u130_game_rom.u130" map="1000"/>
+			<part crc="4ce4d39e" name="l1_mortal_kombat_3_u133_game_rom.u133" map="0001"/>
+			<part crc="70b1fce2" name="l1_mortal_kombat_3_u132_game_rom.u132" map="0010"/>
+			<part crc="a284d274" name="l1_mortal_kombat_3_u131_game_rom.u131" map="0100"/>
+			<part crc="2da68381" name="l1_mortal_kombat_3_u130_game_rom.u130" map="1000"/>
 		</interleave>
 		<interleave output="32">
-			<part crc="a8b41803" name="l1_mortal_kombat_3_u129_game_rom.u129" map="0001"/>
-			<part crc="b410d72f" name="l1_mortal_kombat_3_u128_game_rom.u128" map="0010"/>
-			<part crc="bd985be7" name="l1_mortal_kombat_3_u127_game_rom.u127" map="0100"/>
-			<part crc="e7c32cf4" name="l1_mortal_kombat_3_u126_game_rom.u126" map="1000"/>
+			<part crc="00546553" name="l1_mortal_kombat_3_u129_game_rom.u129" map="0001"/>
+			<part crc="f72ad73f" name="l1_mortal_kombat_3_u128_game_rom.u128" map="0010"/>
+			<part crc="eed980b1" name="l1_mortal_kombat_3_u127_game_rom.u127" map="0100"/>
+			<part crc="dbadcb4d" name="l1_mortal_kombat_3_u126_game_rom.u126" map="1000"/>
 		</interleave>
 		<interleave output="32">
-			<part crc="9a52227e" name="l1_mortal_kombat_3_u125_game_rom.u125" map="0001"/>
-			<part crc="5c750ebc" name="l1_mortal_kombat_3_u124_game_rom.u124" map="0010"/>
-			<part crc="f0ab88a8" name="l1_mortal_kombat_3_u123_game_rom.u123" map="0100"/>
-			<part crc="9b87cdac" name="l1_mortal_kombat_3_u122_game_rom.u122" map="1000"/>
+			<part crc="caf34a60" name="l1_mortal_kombat_3_u125_game_rom.u125" map="0001"/>
+			<part crc="a65beba3" name="l1_mortal_kombat_3_u124_game_rom.u124" map="0010"/>
+			<part crc="9da1b843" name="l1_mortal_kombat_3_u123_game_rom.u123" map="0100"/>
+			<part crc="d172a679" name="l1_mortal_kombat_3_u122_game_rom.u122" map="1000"/>
 		</interleave>
 		<interleave output="32">
-			<part crc="cc4b95db" name="umk-u121.bin" map="0001"/>
-			<part crc="1c8144cd" name="umk-u120.bin" map="0010"/>
-			<part crc="5f10c543" name="umk-u119.bin" map="0100"/>
-			<part crc="de0c4488" name="umk-u118.bin" map="1000"/>
+			<part crc="ae9e1a97" name="umk-u121.bin" map="0001"/>
+			<part crc="6f5e5c09" name="umk-u120.bin" map="0010"/>
+			<part crc="aff43a85" name="umk-u119.bin" map="0100"/>
+			<part crc="2d20b512" name="umk-u118.bin" map="1000"/>
 		</interleave>
 		<interleave output="32">
-			<part crc="685f439b" name="mk3trlgy.u117" map="0001"/>
-			<part crc="c01ad967" name="mk3trlgy.u116" map="0010"/>
-			<part crc="690c7ee9" name="mk3trlgy.u115" map="0100"/>
-			<part crc="03833589" name="mk3trlgy.u114" map="1000"/>
+			<part crc="a0401327" name="mk3trlgy.u117" map="0001"/>
+			<part crc="2b6bcb25" name="mk3trlgy.u116" map="0010"/>
+			<part crc="66765b17" name="mk3trlgy.u115" map="0100"/>
+			<part crc="431e24c8" name="mk3trlgy.u114" map="1000"/>
 		</interleave>
 		<interleave output="32">
-			<part crc="99d74a1e" name="umk-u113.bin" map="0001"/>
-			<part crc="b5a46488" name="umk-u112.bin" map="0010"/>
-			<part crc="a87523c8" name="umk-u111.bin" map="0100"/>
-			<part crc="0038f205" name="umk-u110.bin" map="1000"/>
+			<part crc="283949ee" name="umk-u113.bin" map="0001"/>
+			<part crc="605b769b" name="umk-u112.bin" map="0010"/>
+			<part crc="5d732516" name="umk-u111.bin" map="0100"/>
+			<part crc="830e74eb" name="umk-u110.bin" map="1000"/>
 		</interleave>
 		<interleave output="32">
-			<part crc="cba21901" name="mk3trlgy.u109" map="0001"/>
-			<part crc="3865b501" name="mk3trlgy.u108" map="0010"/>
-			<part crc="ce026271" name="mk3trlgy.u107" map="0100"/>
-			<part crc="61b0e9da" name="mk3trlgy.u106" map="1000"/>
+			<part crc="9bb79bfb" name="mk3trlgy.u109" map="0001"/>
+			<part crc="5167657f" name="mk3trlgy.u108" map="0010"/>
+			<part crc="828fea11" name="mk3trlgy.u107" map="0100"/>
+			<part crc="1cfdac6f" name="mk3trlgy.u106" map="1000"/>
 		</interleave>
 		<interleave output="32">
-			<part crc="bd7b9467" name="mk3trlgy.u105" map="0001"/>
-			<part crc="5160673f" name="mk3trlgy.u104" map="0010"/>
-			<part crc="16b519a5" name="mk3trlgy.u103" map="0100"/>
-			<part crc="389e6c48" name="mk3trlgy.u102" map="1000"/>
+			<part crc="71badbf9" name="mk3trlgy.u105" map="0001"/>
+			<part crc="114f5103" name="mk3trlgy.u104" map="0010"/>
+			<part crc="12a10d35" name="mk3trlgy.u103" map="0100"/>
+			<part crc="c859b76b" name="mk3trlgy.u102" map="1000"/>
 		</interleave>
 	</rom>
 	<nvram index="2" size="49152"/>

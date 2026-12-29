@@ -30,8 +30,8 @@ AUTHOR = 'EmDav'                 # folder prefix; do not change or saves move
 CORE = 'WolfUnit+'
 CORE_DIR = AUTHOR + '.' + CORE
 PLATFORM = 'wolfunit'
-VERSION = '0.1.8'
-DATE = '2026-12-24'
+VERSION = '0.1.9'
+DATE = '2026-12-29'
 URL = 'https://github.com/finner/openFPGA-WolfUnit-plus'
 
 # ------------------------------------------------------------------ interfaces
@@ -77,7 +77,7 @@ DSW_DEFAULT = {G_MK3: 0xFD7D, G_UMK3: 0xFD7D, G_WWF: 0x7FFD, G_OPENICE: 0xEBBE,
 GAMES = [
     ('Ultimate Mortal Kombat 3 (rev 1.2)', 'umk3', G_UMK3, '00 01 02 03 FF 04 FF FF', True),
     ('Ultimate Mortal Kombat 3 Plus (Beta 2)', 'umk3pb2', G_UMK3, '00 01 02 03 04 05 FF FF', True),
-    ('Mortal Kombat Trilogy (rev 1.0 RC2)', 'mk3trlgy', G_UMK3, '00 01 02 03 04 05 06 07', True),
+    ('Mortal Kombat Trilogy (rev 1.0 RC3)', 'mk3trlgy', G_UMK3, '00 01 02 03 04 05 06 07', True),
     ('Ultimate Mortal Kombat 3 (rev 1.1)', 'umk3r11', G_UMK3, '00 01 02 03 FF 04 FF FF', False),
     ('Ultimate Mortal Kombat 3 (rev 1.0)', 'umk3r10', G_UMK3, '00 01 02 03 FF 04 FF FF', False),
     ('Ultimate Mortal Kombat 3 (Plus Beta II, hack)', 'umk3p', G_UMK3, '00 01 02 03 04 05 FF FF', False),
@@ -321,7 +321,7 @@ CFG_REGS = {
     'Mortal Kombat 3 (rev 2.1)': [0x03020100, 0xFFFFFF04, 0x000007CA, 0x00000000, 0x00000000, 0x0000FD7D, 0x00000000],
     # Trilogy: wide bit and identity gfx slots. The Pocket accepts 16 instance
     # memory writes; attract/stage/level are hardwired off in this build.
-    'Mortal Kombat Trilogy (rev 1.0 RC2)': [0x03020100, 0x07060504, 0x000007CA, 0x0000000A, 0x00000000, 0x0000FD7D, 0x00000001],
+    'Mortal Kombat Trilogy (rev 1.0 RC3)': [0x03020100, 0x07060504, 0x000007CA, 0x0000000A, 0x00000000, 0x0000FD7D, 0x00000001],
     'NBA Hangtime (ver L1.1 4-16-96)': [0x03020100, 0xFFFF04FF, 0x000007CC, 0x00000000, 0x00000000, 0x00007F7D, 0x00000024],
     'NBA Hangtime (ver L1.2 8-29-96)': [0x03020100, 0xFFFF04FF, 0x000007CC, 0x00000000, 0x00000000, 0x00007F7D, 0x00000024],
     'NBA Hangtime (ver L1.3 10-10-96)': [0x03020100, 0xFFFF04FF, 0x000007CC, 0x00000000, 0x00000000, 0x00007F7D, 0x00000024],
@@ -422,7 +422,7 @@ graphics 32 MB at 0xA00000.
 
      umk3.rom           Ultimate Mortal Kombat 3 (rev 1.2)
      umk3pb2.rom   Ultimate Mortal Kombat 3 Plus (Beta 2), from umk3pb2.zip and umk3.zip
-     mk3trlgy.rom  Mortal Kombat Trilogy (rev 1.0 RC2), from the converted mk3trlgy.zip
+     mk3trlgy.rom  Mortal Kombat Trilogy (rev 1.0 RC3), from the converted mk3trlgy.zip
      umk3r11.rom   Ultimate Mortal Kombat 3 (rev 1.1)
      umk3r10.rom   Ultimate Mortal Kombat 3 (rev 1.0)
      umk3p.rom     Ultimate Mortal Kombat 3 (Plus Beta II, hack)
